@@ -1,0 +1,98 @@
+dist/sakinah_0.3.0_all.deb: OK
+Independent reference reproduced
+test_5 (__main__.Test.test_5) ... ok
+test_config_worker (__main__.Test.test_config_worker) ... ok
+test_disabled (__main__.Test.test_disabled) ... ok
+test_message (__main__.Test.test_message) ... ok
+test_never_replay (__main__.Test.test_never_replay) ... ok
+test_offset (__main__.Test.test_offset) ... ok
+test_priority (__main__.Test.test_priority) ... ok
+test_reminders (__main__.Test.test_reminders) ... ok
+test_samples (__main__.Test.test_samples) ... ok
+test_years (__main__.Test.test_years) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.357s
+
+OK
+test_bag_and_restart (test_core.Core.test_bag_and_restart) ... ok
+test_categories_order_and_failures (test_core.Core.test_categories_order_and_failures) ... ok
+test_display (test_core.Core.test_display) ... ok
+test_listing_notice_and_cache (test_core.Core.test_listing_notice_and_cache) ... ok
+test_pause_resume_quiet (test_core.Core.test_pause_resume_quiet) ... ok
+test_rollover (test_core.Core.test_rollover) ... ok
+test_sunrise_is_not_prayer (test_core.Core.test_sunrise_is_not_prayer) ... ok
+test_suspend_priority_and_clock_change (test_core.Core.test_suspend_priority_and_clock_change) ... ok
+test_upgrade (test_core.Core.test_upgrade) ... ok
+test_background_and_vpn_confirmation (test_world.Providers.test_background_and_vpn_confirmation) ... ok
+test_ip_consent_cache_rate_limits (test_world.Providers.test_ip_consent_cache_rate_limits) ... ok
+test_network_debounce_and_resume (test_world.Providers.test_network_debounce_and_resume) ... ok
+test_offline_first_use_and_saved_cli (test_world.Providers.test_offline_first_use_and_saved_cli) ... ok
+test_saved_offline_and_permission_policy (test_world.Providers.test_saved_offline_and_permission_policy) ... ok
+test_weak_wifi_and_stale_gps (test_world.Providers.test_weak_wifi_and_stale_gps) ... ok
+test_all_locations_seasons (test_world.World.test_all_locations_seasons) ... ok
+test_bilingual_and_pagination (test_world.World.test_bilingual_and_pagination) ... ok
+test_date_line_and_partial_hours (test_world.World.test_date_line_and_partial_hours) ... ok
+test_dst_elapsed (test_world.World.test_dst_elapsed) ... ok
+test_independent_reference (test_world.World.test_independent_reference) ... ok
+test_invalid_times_and_adjustment (test_world.World.test_invalid_times_and_adjustment) ... ok
+test_isha_ramadan (test_world.World.test_isha_ramadan) ... ok
+test_movement_priority_and_no_replay (test_world.World.test_movement_priority_and_no_replay) ... ok
+test_no_silent_default_and_migration (test_world.World.test_no_silent_default_and_migration) ... ok
+test_polar_and_cross_midnight (test_world.World.test_polar_and_cross_midnight) ... ok
+test_profiles_and_custom (test_world.World.test_profiles_and_custom) ... ok
+test_reverse_and_borders (test_world.World.test_reverse_and_borders) ... ok
+test_shared_midnight_and_invalid_intervals (test_world.World.test_shared_midnight_and_invalid_intervals) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.550s
+
+OK
+test_1_portal (__main__.TestNative.test_1_portal) ... ok
+test_2_denied (__main__.TestNative.test_2_denied) ... ok
+test_3_cancel_timeout (__main__.TestNative.test_3_cancel_timeout) ... ok
+test_4_geoclue (__main__.TestNative.test_4_geoclue) ... ok
+test_5_no_service (__main__.TestNative.test_5_no_service) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.669s
+
+OK
+test_01_popup_fixture (__main__.UI.test_01_popup_fixture) ... ok
+test_02_transitions (__main__.UI.test_02_transitions) ... ok
+test_03_settings (__main__.UI.test_03_settings) ... ok
+test_04_geometry (__main__.UI.test_04_geometry) ... ok
+test_05_reuse (__main__.UI.test_05_reuse) ... ok
+test_06_world_location (__main__.UI.test_06_world_location) ... ok
+test_07_review_and_travel (__main__.UI.test_07_review_and_travel) ... ok
+test_08_enable_and_disable (__main__.UI.test_08_enable_and_disable) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.803s
+
+OK
+100 open/close cycles: RSS delta 0 KiB, CPU seconds 0.727
+test_tray (__main__.Session.test_tray) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.355s
+
+OK
+Extracted Debian package session
+test_tray (__main__.Session.test_tray) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.523s
+
+OK
+120615 identical times
+Same popup output for light
+Same popup output for dark
+Same popup output for 125
+Same popup output for 150
+Same popup output for 200
+All checks completed
+places OK for integrity and installed zoneinfo support
+zones OK for integrity and installed zoneinfo support
+sakinah.py 0.3.0
+52560 valid, consecutive events in 24 cities across 2026

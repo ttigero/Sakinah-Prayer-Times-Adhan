@@ -1,0 +1,50 @@
+* { font-family: "Cairo", sans-serif; font-size: 14px; }
+window, dialog, menu, .background { background: $base; color: $ink; }
+label, button, entry, spinbutton, menuitem { color: $ink; }
+button, combobox button, entry, spinbutton {
+  background: $card;
+  border: 1px solid $line;
+  box-shadow: none;
+  border-radius: 9px;
+  min-height: 30px;
+  padding: 1px 11px;
+  font-weight: 600;
+}
+button:hover, menuitem:hover { background: $soft; }
+switch:checked, #save { background: #126954; color: white; border-color: #126954; }
+#save label { color: white; font-weight: 700; }
+#save:hover { background: #0C5544; }
+#flyout, #flyout button {
+  background: transparent; box-shadow: none; border: none; padding: 0;
+  min-height: 0; min-width: 0; outline: none; margin: 0; text-shadow: none;
+}
+#flyout button:hover { background: alpha($ink,.065); }
+#brand { font-size: 22px; font-weight: 800; }
+#section { font-size: 16px; font-weight: 700; color: $accent; }
+#sub { font-size: 13px; color: $sub; }
+#tabs { border-radius: 12px; padding: 4px; background: $soft; }
+#tabs button { margin: 0; padding: 3px 7px; border: none; background: transparent; border-radius: 9px; }
+#tabs button label { font-size: 14px; font-weight: 700; color: $sub; }
+#tabs button:checked { background: $card; }
+#tabs button:hover label, #tabs button:checked label { color: $accent; }
+#group, #today { border: 1px solid $line; border-radius: 13px; background: $card; }
+#group { padding: 15px 18px; }
+#today { padding: 7px 10px; }
+#times-preview { background: $soft; border-radius: 9px; padding: 6px 3px; }
+#preview-time { color: $accent; font-weight: 700; font-feature-settings: "tnum"; }
+#kicker { font-size: 14px; color: white; font-weight: 600; }
+#upcoming { font-size: 24px; font-weight: 800; color: white; }
+#clock { font-size: 28px; color: #FFE38A; font-weight: 800; font-feature-settings: "tnum"; }
+#normal-row, #active-row { padding: 0 12px; border-radius: 9px; }
+#normal-row label, #active-row label { font-weight: 600; font-size: 15px; }
+#active-row { background: $soft; }
+#active-row label { font-weight: 800; color: $accent; }
+scrolledwindow, viewport, stack { background: transparent; border: none; }
+spinbutton { padding: 0 3px; }
+spinbutton button { padding: 0 3px; background: transparent; border: none; }
+button.link label { font-size: 13px; color: $accent; }
+#quiet spinbutton { padding: 0; }
+#quiet spinbutton entry { min-width: 24px; padding: 0 3px; }
+#quiet spinbutton button { min-width: 14px; padding: 0 2px; }
+#quiet combobox button { padding: 1px 5px; }
+#flyout #open-location:hover { background: transparent; }

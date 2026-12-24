@@ -1,0 +1,70 @@
+test_5 (__main__.Test.test_5) ... ok
+test_config_worker (__main__.Test.test_config_worker) ... ok
+test_disabled (__main__.Test.test_disabled) ... ok
+test_message (__main__.Test.test_message) ... ok
+test_never_replay (__main__.Test.test_never_replay) ... ok
+test_offset (__main__.Test.test_offset) ... ok
+test_priority (__main__.Test.test_priority) ... ok
+test_reminders (__main__.Test.test_reminders) ... ok
+test_samples (__main__.Test.test_samples) ... ok
+test_years (__main__.Test.test_years) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.362s
+
+OK
+test_bag_and_restart (test_core.Core.test_bag_and_restart) ... ok
+test_categories_order_and_failures (test_core.Core.test_categories_order_and_failures) ... ok
+test_display (test_core.Core.test_display) ... ok
+test_listing_notice_and_cache (test_core.Core.test_listing_notice_and_cache) ... ok
+test_pause_resume_quiet (test_core.Core.test_pause_resume_quiet) ... ok
+test_rollover (test_core.Core.test_rollover) ... ok
+test_sunrise_is_not_prayer (test_core.Core.test_sunrise_is_not_prayer) ... ok
+test_suspend_priority_and_clock_change (test_core.Core.test_suspend_priority_and_clock_change) ... ok
+test_upgrade (test_core.Core.test_upgrade) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.121s
+
+OK
+test_01_popup_fixture (__main__.UI.test_01_popup_fixture) ... ok
+test_02_transitions (__main__.UI.test_02_transitions) ... ok
+test_03_settings (__main__.UI.test_03_settings) ... ok
+test_04_geometry (__main__.UI.test_04_geometry) ... ok
+test_05_reuse (__main__.UI.test_05_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.198s
+
+OK
+100 open/close cycles: RSS delta 0 KiB, CPU seconds 0.659
+dpkg-deb: building package 'sakinah' in 'dist/sakinah_0.2.0_all.deb'.
+عمّان 2026-12-24 • توقيت الأردن • مواقيت تقريبية
+الفجر 06:06 ص
+الشروق 07:34 ص
+الظهر 12:36 م
+العصر 03:20 م
+المغرب 05:45 م
+العشاء 07:05 م
+08064a15038baf766baad89c485be3c90c0c0256d3af6754cee8da30a91200a5  dist/sakinah_0.2.0_all.deb
+Identical builds
+dist/sakinah_0.2.0_all.deb: OK
+test_tray (__main__.Session.test_tray) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.339s
+
+OK
+Reading state information...
+The following packages will be upgraded:
+  sakinah
+1 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Inst sakinah [0.1.0] (0.2.0 local-deb [all])
+Conf sakinah (0.2.0 local-deb [all])
+Reading state information...
+The following NEW packages will be installed:
+  sakinah
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Inst sakinah (0.2.0 local-deb [all])
+Conf sakinah (0.2.0 local-deb [all])
+Package verified

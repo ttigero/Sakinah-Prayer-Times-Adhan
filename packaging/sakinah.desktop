@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Sakinah — سكينة
+Name[ar]=سكينة
+GenericName=Prayer and Athkar reminders
+GenericName[ar]=مواقيت الصلاة والتذكير بالأذكار
+Exec=/usr/bin/sakinah
+Icon=sakinah
+Terminal=false
+Categories=Utility;GTK;
+Keywords=prayer;dhikr;worldwide;Jordan;الصلاة;الاستغفار;الأذكار;الموقع;
+X-Geoclue-Reason=Calculate prayer times for your location
+X-Geoclue-Reason[ar]=حساب مواقيت الصلاة حسب موقعك
+StartupWMClass=Sakinah
+Actions=Times;
+
+[Desktop Action Times]
+Name=Prayer times
+Name[ar]=عرض مواقيت الصلاة
+Exec=/usr/bin/sakinah --popup
