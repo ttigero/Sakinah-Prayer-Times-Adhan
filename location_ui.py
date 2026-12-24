@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual city search, permission controls and review of proposed locations."""
 from dataclasses import replace
 from datetime import datetime
@@ -288,6 +290,7 @@ class LocationPane:
         extra.add(self.clear)
         self.advanced.connect("notify::expanded",self.show_advanced)
         self.load(cfg)
+        self.show_advanced()
         self.automatic.connect("notify::active",self.options_changed)
         self.allow_ip.connect("notify::active",self.options_changed)
         self.window.city.connect("changed",self.header_changed)

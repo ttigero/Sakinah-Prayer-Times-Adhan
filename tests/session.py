@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Integration tests on an isolated bus. Run under dbus-run-session and Xvfb."""
 import json
 import os
@@ -48,6 +50,20 @@ def shown(title):
 
 
 class Session(unittest.TestCase):
+    def test_first_launch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ, XDG_CONFIG_HOME=tmp)
+            proc = subprocess.Popen([sys.executable, APP, "--background"], env=env)
+            try:
+                wait_for(lambda: shown("^سكينة$"))
+                self.assertFalse((Path(tmp)/"sakinah/settings.json").exists())
+                self.assertFalse((Path(tmp)/"autostart/sakinah.desktop").exists())
+                self.assertFalse(shown("مواقيت اليوم"))
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+                self.assertEqual(proc.wait(5),0)
+
     def call(self, iface, name, params):
         path = "/Menu" if iface == MENU else "/StatusNotifierItem"
         return self.bus.call_sync(DEST, path, iface, name, params, None, 0, 4000, None).unpack()

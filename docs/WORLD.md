@@ -1,4 +1,4 @@
-# Worldwide prayer times in Sakinah 0.3.0
+# Worldwide prayer times in Sakinah
 
 ## Locations and privacy
 

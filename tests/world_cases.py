@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 CITIES = (
     ("JO","Amman","Asia/Amman"), ("JO","Irbid","Asia/Amman"),
     ("SA","Riyadh","Asia/Riyadh"), ("SA","Makkah","Asia/Riyadh"),

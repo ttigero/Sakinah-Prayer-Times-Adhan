@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Shared, process-local Cairo fonts, artwork and popup placement."""
 import ctypes
 import math

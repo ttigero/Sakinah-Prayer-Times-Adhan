@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 import csv
 from dataclasses import replace
 from datetime import date,datetime,timedelta,timezone

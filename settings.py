@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Arabic settings and the main prayer-time view."""
 import time
 
@@ -12,6 +14,15 @@ INTERVALS = (5, 10, 15, 20, 30, 45, 60)
 PRESETS = {"جميع الأذكار": core.CATEGORIES, "الاستغفار فقط": core.CATEGORIES[:1],
            "التسبيح والتحميد": core.CATEGORIES[1:3], "الصلاة على النبي": core.CATEGORIES[5:6],
            "الأدعية": core.CATEGORIES[7:8], "اختيار مخصص": ()}
+REPOSITORY = "https://github.com/ttigero/Sakinah-Prayer-Times-Adhan"
+
+
+def documentation():
+    root = core.SCRIPT.parent
+    if (root / "LICENSE").is_file():
+        return root
+    # Also works in an unpacked Debian package, without using the host's files.
+    return root.parent / "doc" / "sakinah"
 
 
 def vbox(gap=0):
@@ -116,6 +127,60 @@ class QuietTime(Gtk.Box):
 
     def value(self):
         return f"{self.hour():02d}:{self.minutes.get_value_as_int():02d}"
+
+
+class About(Gtk.Dialog):
+    """Keep the license, privacy notice and resource credits available offline."""
+    def __init__(self, parent):
+        super().__init__(title="حول سكينة", transient_for=parent, modal=True,
+                         destroy_with_parent=True)
+        self.add_button("إغلاق", Gtk.ResponseType.CLOSE)
+        self.connect("response", lambda dialog, *_: dialog.destroy())
+        box = self.get_content_area()
+        box.set_border_width(18)
+        box.set_spacing(8)
+        logo = Gtk.Image()
+        set_icon(logo, "sakinah", 64)
+        box.add(logo)
+        box.add(label("سكينة  ·  Sakinah", "brand", .5))
+        box.add(label("الإصدار  ⁦" + core.VERSION + "⁩    •    المطوّر  ⁦Hamza Obiedat⁩", "", .5))
+        for line in ("Copyright (C) 2026 Hamza Obiedat", "GNU GPL v3.0 only  ·  GPL-3.0-only"):
+            text = label(line, "sub", .5)
+            text.set_direction(Gtk.TextDirection.LTR)
+            box.add(text)
+        box.add(label("تُحسب المواقيت محليًا. خدمات الموقع اختيارية.", "sub", .5))
+        links = Gtk.Box(spacing=8, homogeneous=True)
+        for name, target in (("زيارة GitHub", REPOSITORY),
+                             ("الإبلاغ عن مشكلة", REPOSITORY + "/issues/new")):
+            links.add(Gtk.LinkButton.new_with_label(target, name))
+        box.add(links)
+        docs = Gtk.Box(spacing=8, homogeneous=True)
+        for title, filename in (("عرض الترخيص", "LICENSE"),
+                                ("المصادر والتراخيص", "THIRD_PARTY_NOTICES.md"),
+                                ("سياسة الخصوصية", "PRIVACY.md")):
+            docs.add(button(title, lambda t=title, f=filename: self.show_text(t, f)))
+        box.add(docs)
+
+    def show_text(self, title, filename):
+        dialog = Gtk.Dialog(title=title, transient_for=self, modal=True, destroy_with_parent=True)
+        dialog.add_button("إغلاق", Gtk.ResponseType.CLOSE)
+        dialog.connect("response", lambda widget, *_: widget.destroy())
+        dialog.set_default_size(660, 480)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        dialog.get_content_area().pack_start(scroll, True, True, 0)
+        view = Gtk.TextView(editable=False, cursor_visible=False, wrap_mode=Gtk.WrapMode.WORD_CHAR,
+                            left_margin=20, right_margin=20, top_margin=12, bottom_margin=12)
+        if filename != "PRIVACY.md":
+            view.set_direction(Gtk.TextDirection.LTR)
+        try:
+            text = (documentation() / filename).read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            text = "تعذّرت قراءة المستند. تحقق من اكتمال تثبيت سكينة."
+        view.get_buffer().set_text(text)
+        scroll.add(view)
+        dialog.show_all()
+        return dialog
 
 
 class Settings(Gtk.Window):
@@ -384,7 +449,8 @@ class Settings(Gtk.Window):
         row(group, "التشغيل عند تسجيل الدخول", self.login)
         row(group, "بدء التشغيل التلقائي في علبة النظام", self.tray_only)
         group.add(label("عند إغلاق النافذة تستمر التذكيرات في الخلفية.", "sub"))
-        row(card(page), "سكينة  •  " + core.VERSION, button("خروج", self.owner.exit))
+        self.about_button = button("حول سكينة", lambda: About(self).show_all())
+        row(card(page), "سكينة  •  " + core.VERSION, button("خروج", self.owner.exit), self.about_button)
 
     def interval_changed(self, *_):
         visible(self.minutes, self.interval.get_active() == len(INTERVALS))

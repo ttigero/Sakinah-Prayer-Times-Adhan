@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Offline solar events. All arithmetic is on UTC instants until final display."""
 from bisect import bisect_right
 from dataclasses import dataclass

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 Hamza Obiedat
+ * SPDX-License-Identifier: GPL-3.0-only */
 * { font-family: "Cairo", sans-serif; font-size: 14px; }
 window, dialog, menu, .background { background: $base; color: $ink; }
 label, button, entry, spinbutton, menuitem { color: $ink; }
@@ -48,3 +50,4 @@ button.link label { font-size: 13px; color: $accent; }
 #quiet spinbutton button { min-width: 14px; padding: 0 2px; }
 #quiet combobox button { padding: 1px 5px; }
 #flyout #open-location:hover { background: transparent; }
+textview, textview text { background: $card; color: $ink; }

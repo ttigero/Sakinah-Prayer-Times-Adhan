@@ -1,6 +1,6 @@
-# Sakinah 0.3.0 resources
+# Sakinah resource credits
 
-See [WORLD.md](WORLD.md) for location data, licenses, calculation parameters and provider documentation.
+See [WORLD.md](WORLD.md) and [the third-party notices](../THIRD_PARTY_NOTICES.md) for location data, licenses, calculation parameters and provider documentation.
 
 ## Text review
 

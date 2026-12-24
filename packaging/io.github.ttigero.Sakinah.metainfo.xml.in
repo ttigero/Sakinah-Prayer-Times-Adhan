@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ttigero.Sakinah</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Sakinah</name>
+  <name xml:lang="ar">سكينة</name>
+  <summary>Check local prayer times and receive Athkar reminders</summary>
+  <summary xml:lang="ar">تابع مواقيت الصلاة واحصل على تذكيرات الأذكار</summary>
+  <developer id="io.github.ttigero">
+    <name>Hamza Obiedat</name>
+  </developer>
+  <description>
+    <p>Choose a city or enter coordinates to calculate prayer times offline. The Arabic interface shows sunrise, the next prayer and a live countdown from the system tray.</p>
+    <p xml:lang="ar">اختر مدينة أو أدخل الإحداثيات لحساب مواقيت الصلاة دون إنترنت. يعرض الهلال في شريط النظام الشروق والصلاة القادمة والوقت المتبقي لها.</p>
+    <p>Set calculation methods, minute adjustments and quiet hours for silent Athkar reminders. Automatic location and approximate IP lookup are optional.</p>
+    <p xml:lang="ar">اضبط طريقة الحساب وفروق الدقائق وساعات الهدوء لتذكيرات الأذكار الصامتة. يمكنك تفعيل خدمات الموقع عند الحاجة.</p>
+  </description>
+  <launchable type="desktop-id">sakinah.desktop</launchable>
+  <provides><binary>sakinah</binary></provides>
+  <url type="homepage">https://github.com/ttigero/Sakinah-Prayer-Times-Adhan</url>
+  <url type="bugtracker">https://github.com/ttigero/Sakinah-Prayer-Times-Adhan/issues</url>
+  <url type="vcs-browser">https://github.com/ttigero/Sakinah-Prayer-Times-Adhan/tree/main</url>
+  <categories><category>Utility</category></categories>
+  <languages><lang percentage="100">ar</lang></languages>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Choose your prayer location and time zone</caption>
+      <caption xml:lang="ar">اختيار الموقع والمنطقة الزمنية</caption>
+      <image type="source">https://raw.githubusercontent.com/ttigero/Sakinah-Prayer-Times-Adhan/v0.3.0/docs/screenshots/location.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Preview prayer times and choose a calculation method</caption>
+      <caption xml:lang="ar">معاينة مواقيت الصلاة واختيار طريقة الحساب</caption>
+      <image type="source">https://raw.githubusercontent.com/ttigero/Sakinah-Prayer-Times-Adhan/v0.3.0/docs/screenshots/calculation.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="2026-12-24">
+      <description>
+        <p>Adds an Arabic About dialog, offline license and privacy information, and desktop software catalog metadata.</p>
+        <p xml:lang="ar">إضافة نافذة حول سكينة ومعلومات الترخيص والخصوصية دون اتصال وبيانات فهرس البرامج.</p>
+      </description>
+    </release>
+  </releases>
+</component>

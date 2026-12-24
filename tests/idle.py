@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Measure an isolated background launch on Linux. Run with no existing Sakinah."""
 import os
 from pathlib import Path

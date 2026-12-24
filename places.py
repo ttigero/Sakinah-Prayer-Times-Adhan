@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Location values and read-only, indexed offline geographic lookups."""
 from contextlib import closing
 from dataclasses import dataclass, asdict
@@ -53,7 +55,8 @@ class Location:
 
     def __post_init__(self):
         check_coordinates(self.latitude, self.longitude)
-        if (not all(isinstance(v, str) and len(v) <= 180 and not any(ord(c)<32 for c in v)
+        if (not all(isinstance(v, str) and len(v) <= 180
+                    and not any(ord(c)<32 or 0xD800 <= ord(c) <= 0xDFFF for c in v)
                     for v in (self.city, self.region, self.country, self.code, self.timezone))
                 or not self.city.strip() or not self.country.strip()
                 or len(self.code) != 2 or not self.code.isascii() or not self.code.isalpha()

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Compact prayer flyout. Static artwork and live GTK controls are separate."""
 import math
 import time

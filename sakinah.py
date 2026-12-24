@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """سكينة • worldwide offline prayer and Athkar reminders."""
 import argparse
 import fcntl
@@ -28,7 +30,7 @@ DIR = ROOT/"sakinah"
 CONFIG = DIR/"settings.json"
 START = ROOT/"autostart"/"sakinah.desktop"
 SCRIPT = Path(__file__).resolve()
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 ASSETS = SCRIPT.parent / "assets"
 ICON = str(ASSETS / "icons/sakinah.svg")
 ATHKAR = json.loads((ASSETS / "athkar.json").read_text(encoding="utf-8"))
@@ -50,8 +52,8 @@ def read_json(path):
             return data
     except FileNotFoundError:
         pass
-    except (OSError, ValueError) as exc:
-        print(exc, file=sys.stderr)
+    except (OSError, ValueError, RecursionError):
+        print("تعذّرت قراءة ملف الإعدادات أو حالة التذكيرات.", file=sys.stderr)
     return {}
 
 
@@ -87,6 +89,9 @@ def read_config():
     for k, default in DEFAULT.items():
         if not valid(k, cfg.get(k)):
             cfg[k] = deepcopy(default)
+    # Repeated categories in a hand-edited profile would rebuild the shuffle
+    # bag on every tick, starving some reminders in sequential mode.
+    cfg["categories"] = list(dict.fromkeys(cfg["categories"]))
     if location:
         location = replace(location,mode="auto" if cfg["auto_location"] else "manual")
     cfg["location"] = asdict(location) if location else None

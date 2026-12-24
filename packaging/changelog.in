@@ -1,0 +1,8 @@
+sakinah (@VERSION@) unstable; urgency=medium
+
+  * Add Arabic About and offline license, credits and privacy documents.
+  * License original code and project graphics under GPL-3.0-only.
+  * Ship desktop catalog metadata and a manual page.
+  * Restrict packaged resources to the distribution inventory.
+
+ -- Hamza Obiedat <hamza.obiedat@gmail.com>  Thu, 24 Dec 2026 12:00:00 +0000

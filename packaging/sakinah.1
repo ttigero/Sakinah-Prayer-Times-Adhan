@@ -1,0 +1,42 @@
+.\" SPDX-FileCopyrightText: 2026 Hamza Obiedat
+.\" SPDX-License-Identifier: GPL-3.0-only
+.TH SAKINAH 1 "December 2026" "Sakinah" "User Commands"
+.SH NAME
+sakinah \- Arabic prayer times and Athkar reminders
+.SH SYNOPSIS
+.B sakinah
+.RB [ \-\-times " | " \-\-test " | " \-\-popup " | " \-\-background " | " \-\-version ]
+.SH DESCRIPTION
+Open settings to choose a place and a prayer calculation method.
+Sakinah uses the selected time zone and provides silent desktop notifications.
+Closing the window leaves the tray running.
+Location services are optional. Manual location and prayer calculations work offline.
+.SH OPTIONS
+.TP
+.B \-\-times
+Print today's approximate schedule in the configured city's time zone.
+.TP
+.B \-\-test
+Send a test Athkar notification to the current desktop session.
+.TP
+.B \-\-popup
+Toggle the prayer popup or open location settings on first use.
+.TP
+.B \-\-background
+Start in the tray. Without a graphical display, use the saved reminder settings.
+.TP
+.B \-\-version
+Print the version and exit.
+.SH FILES
+The directory defaults to ~/.config when XDG_CONFIG_HOME is unset.
+.TP
+.I $XDG_CONFIG_HOME/sakinah/settings.json
+Preferences and last approved location.
+.TP
+.I $XDG_CONFIG_HOME/sakinah/state.json
+Reminder progress and pause state.
+.TP
+.I $XDG_CONFIG_HOME/autostart/sakinah.desktop
+Optional per-user login entry.
+.SH AUTHORS
+Hamza Obiedat.

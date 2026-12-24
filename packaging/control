@@ -4,11 +4,13 @@ Section: utils
 Priority: optional
 Architecture: all
 Installed-Size: @SIZE@
-Maintainer: Sakinah <sakinah@example.invalid>
-Depends: python3 (>= 3.9), python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-gdkpixbuf-2.0, gir1.2-pango-1.0, librsvg2-common, libfontconfig1, tzdata, libsqlite3-0, ca-certificates
-Suggests: xdg-desktop-portal, geoclue-2.0
-Description: Worldwide Arabic desktop prayer and Athkar reminders
- Offline city search, time zones, local prayer estimates and optional
- native location detection. Supports prayer adjustments and offline Athkar.
- Includes a native system tray popup, silent desktop notifications and
- optional per-user autostart. The desktop provides the session bus.
+Maintainer: Hamza Obiedat <hamza.obiedat@gmail.com>
+Homepage: https://github.com/ttigero/Sakinah-Prayer-Times-Adhan
+Depends: python3 (>= 3.9), python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-gdkpixbuf-2.0, gir1.2-pango-1.0, librsvg2-common, libfontconfig1, libsqlite3-0, tzdata, ca-certificates
+Recommends: default-dbus-session-bus | dbus-session-bus
+Suggests: xdg-desktop-portal, geoclue-2.0, notification-daemon
+Description: Arabic desktop prayer times and Athkar reminders
+ Calculate prayer times locally, search cities offline, and follow the
+ next prayer from the system tray. Choose calculation methods, individual
+ adjustments, silent reminders and optional login startup. Native location
+ services and approximate IP lookup are opt-in.

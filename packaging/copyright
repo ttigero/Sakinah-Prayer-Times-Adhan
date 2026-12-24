@@ -1,0 +1,38 @@
+Sakinah
+Upstream: https://github.com/ttigero/Sakinah-Prayer-Times-Adhan
+Copyright (C) 2026 Hamza Obiedat
+
+Sakinah's original application code, project documentation and artwork
+are free software under the GNU General Public License version 3 only
+(GPL-3.0-only), without warranty. You may redistribute and modify them
+under that version. See /usr/share/common-licenses/GPL-3 and the installed
+LICENSE. The source and build instructions are available at the upstream
+repository. Descriptive AppStream metadata is dedicated under CC0-1.0.
+
+The following components keep their separate terms. License file locations
+below are relative to /usr/share/doc/sakinah. See THIRD_PARTY_NOTICES.md.
+
+assets/fonts/*.ttf
+  Copyright 2009 The Cairo Project Authors. SIL Open Font License 1.1.
+  See licenses/Cairo/OFL.txt.
+
+ummalqura.py
+  Copyright (c) Mohammed Alshehri. MIT license, HijriDate 2.5.0.
+  See licenses/HijriDate/MIT.txt.
+
+assets/geo/places.sqlite3
+  Modified GeoNames data, © GeoNames contributors. CC BY 4.0.
+  https://www.geonames.org/export/  licenses/GeoNames/CC-BY-4.0.txt
+  Territory names from Unicode CLDR, © 1991-2026 Unicode, Inc.
+  Unicode License v3, licenses/Unicode-CLDR/Unicode.txt.
+
+assets/geo/zones.sqlite3
+  © OpenStreetMap contributors, Evan Siroky and contributors to
+  timezone-boundary-builder. Modified data under ODbL 1.0.
+  https://www.openstreetmap.org/copyright  licenses/OpenStreetMap/ODbL.txt
+  The complete derivative database is installed in machine-readable form
+  at /usr/share/sakinah/assets/geo/zones.sqlite3.
+
+assets/athkar.json
+  Traditional Arabic religious texts. See SOURCES.md for verse and source
+  references. The project license covers the original selection and layout.

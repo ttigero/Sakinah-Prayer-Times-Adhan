@@ -1,9 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 [Desktop Entry]
 Type=Application
-Name=Sakinah — سكينة
+Name=Sakinah
+Name[en]=Sakinah
 Name[ar]=سكينة
 GenericName=Prayer and Athkar reminders
 GenericName[ar]=مواقيت الصلاة والتذكير بالأذكار
+Comment=View worldwide prayer times and receive Athkar reminders
+Comment[ar]=اعرض مواقيت الصلاة حول العالم وتلقّ تذكيرات الأذكار
 Exec=/usr/bin/sakinah
 Icon=sakinah
 Terminal=false

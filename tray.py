@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """StatusNotifierItem, DBusMenu and a legacy XEmbed fallback for GTK3."""
 from gi.repository import Gio, GLib
 from artwork import icon

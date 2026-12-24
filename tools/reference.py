@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Build-only comparison against adhanpy 1.0.5. Never uses device coordinates."""
 import csv
 from datetime import date,datetime,timezone

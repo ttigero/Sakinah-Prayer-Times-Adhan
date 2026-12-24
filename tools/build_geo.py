@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Offline maintainer tool. See docs/WORLD.md for input files and licenses."""
 import json
 import re

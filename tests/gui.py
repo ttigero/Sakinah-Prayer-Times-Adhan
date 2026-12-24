@@ -1,4 +1,6 @@
-"""Run with a private session bus and test X server (see README.txt)."""
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
+"""Run with a private session bus and test X server (see docs/development.md)."""
 import gc
 import os
 import sys
@@ -14,7 +16,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, os.getenv("SAKINAH_APP_DIR") or str(Path(__file__).resolve().parents[1]))
 home = tempfile.TemporaryDirectory()
 os.environ["XDG_CONFIG_HOME"] = home.name
 import sakinah as core
@@ -259,9 +261,13 @@ class UI(unittest.TestCase):
             w.geo.options_changed()
             w.preview()
             capture(w,"location")
+            self.assertFalse(w.geo.clear.get_visible())
+            self.assertFalse(w.geo.edit.get_visible())
             with patch("providers.capabilities",return_value=["XDG Portal","GeoClue"]):
                 w.geo.advanced.set_expanded(True)
                 pump(.4)
+            self.assertTrue(w.geo.clear.get_visible())
+            self.assertTrue(w.geo.edit.get_visible())
             self.assertTrue(w.geo.details.get_text())
             w.geo.advanced.set_expanded(False)
             w.geo.automatic.set_active(False)
@@ -386,6 +392,32 @@ class UI(unittest.TestCase):
             scroll.set_value(scroll.get_upper())
             capture(w,"advanced-dark")
             w.geo.advanced.set_expanded(False)
+
+
+    def test_09_about_and_offline_notices(self):
+        from settings import About, documentation
+        self.app.settings()
+        w = self.app.window
+        w.pages.set_visible_child_name("general")
+        for theme in (1, 2):
+            w.mode.set_active(theme)
+            w.about_button.clicked()
+            pump()
+            dialog = next(d for d in Gtk.Window.list_toplevels() if isinstance(d,About) and d.get_visible())
+            self.assertEqual(dialog.get_title(),"حول سكينة")
+            self.assertEqual(dialog.get_direction(),Gtk.TextDirection.RTL)
+            capture(dialog, "about" if theme==1 else "about-dark")
+            for name,marker in (("LICENSE","END OF TERMS AND CONDITIONS"),
+                                ("THIRD_PARTY_NOTICES.md","GeoNames"),("PRIVACY.md","ipwho.is")):
+                reader = dialog.show_text("test",name)
+                scroll = next(c for c in reader.get_content_area() if isinstance(c,Gtk.ScrolledWindow))
+                buffer = scroll.get_child().get_buffer()
+                content = buffer.get_text(*buffer.get_bounds(), True)
+                self.assertIn(marker,content)
+                self.assertEqual(content,(documentation()/name).read_text())
+                reader.response(Gtk.ResponseType.CLOSE)
+            dialog.response(Gtk.ResponseType.CLOSE)
+            self.assertFalse(dialog.get_visible())
 
 
 def run_tests():

@@ -7,13 +7,12 @@ Built and checked on Deepin 25 on 24 December 2026. The installed application re
 Use **خروج** in the running Sakinah tray before upgrading so the 0.2.0 process releases the tray and its instance lock. From a terminal in the project run
 
 ```sh
-cd '/media/HamzaObiedat/Drive D/projects/flutter_app/Sakinah'
 sha256sum -c dist/sakinah_0.3.0_all.deb.sha256
 sudo apt install ./dist/sakinah_0.3.0_all.deb
 sakinah
 ```
 
-The generated file is `/media/HamzaObiedat/Drive D/projects/flutter_app/Sakinah/dist/sakinah_0.3.0_all.deb`. SHA-256 is `2c2baeb49b2d3c75e4e830ed57bc536e9ac029880636f32bfe0be5f6fae10112`.
+The generated file is `dist/sakinah_0.3.0_all.deb`. SHA-256 is `2c2baeb49b2d3c75e4e830ed57bc536e9ac029880636f32bfe0be5f6fae10112`.
 
 APT simulated one upgrade from 0.2.0 with zero installations and zero removals on this host. The package ships the Python modules, Cairo fonts, icons, original mosque background, Athkar, calendar, geographic databases and license texts. SQLite and trusted TLS certificates are declared dependencies. The portal and GeoClue are suggested. The package has no maintainer script touching home directories. The old city, prayer adjustments, reminder options, appearance, autostart and notification progress survive migration. The first save writes the structured location. Configuration and notification state use separate atomic writes.
 

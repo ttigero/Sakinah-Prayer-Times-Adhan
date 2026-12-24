@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 import contextlib
 import io
 import json
@@ -11,6 +13,19 @@ import sakinah as app
 
 
 class Core(unittest.TestCase):
+    def test_damaged_profile_and_category_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(app,"CONFIG",Path(tmp)/"settings.json"):
+            cfg = dict(self.cfg, categories=[app.CATEGORIES[2],app.CATEGORIES[0],app.CATEGORIES[2]])
+            cfg["location"]["city"] = "\ud800"
+            app.atomic(app.CONFIG, json.dumps(cfg))
+            cleaned = app.read_config()
+            self.assertIsNone(cleaned["location"])
+            self.assertEqual(cleaned["categories"],[app.CATEGORIES[2],app.CATEGORIES[0]])
+            app.atomic(app.CONFIG, "[" * 2000)
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(app.read_config(),app.DEFAULT)
+            self.assertNotIn(tmp,err.getvalue())
+
     def setUp(self):
         self.cfg = app.places.assign(app.DEFAULT,app.places.legacy("عمّان"))
         self.day = date(2026, 12, 24)

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """Policy for location refreshes, permission, user review and travel."""
 from dataclasses import replace
 import time

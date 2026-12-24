@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Hamza Obiedat
+# SPDX-License-Identifier: GPL-3.0-only
 """One-shot location providers. Blocking operations run exclusively on worker threads."""
 from contextlib import contextmanager
 import json
@@ -209,6 +211,7 @@ class IPProvider:
 
     def locate(self,cancel):
         import http.client
+        from sakinah import VERSION
         if cancel.is_cancelled():
             raise Failure("cancel")
         if self.cached and time.monotonic()<self.cached[0]:
@@ -217,7 +220,7 @@ class IPProvider:
             raise Failure("limit")
         conn = http.client.HTTPSConnection("ipwho.is",timeout=6)
         try:
-            conn.request("GET","/?fields=success,latitude,longitude",headers={"User-Agent":"Sakinah/0.3"})
+            conn.request("GET","/?fields=success,latitude,longitude",headers={"User-Agent":f"Sakinah/{VERSION}"})
             response = conn.getresponse()
             if response.status==429:
                 self.blocked_until = time.monotonic()+86400
