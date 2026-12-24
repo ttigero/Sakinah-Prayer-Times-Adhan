@@ -28,7 +28,9 @@ The interface is in Arabic, with a right-to-left layout, the Cairo typeface, lig
 
 ## Install
 
-Download the [Sakinah 0.3.0 Debian package](dist/sakinah_0.3.0_all.deb?raw=true) for Deepin or another compatible Debian-based desktop. If you're upgrading, choose **خروج** in the tray menu first. Your saved preferences carry over.
+**[Download Sakinah 0.3.0 for Debian and Deepin](https://github.com/ttigero/Sakinah-Prayer-Times-Adhan/raw/refs/tags/v0.3.0/dist/sakinah_0.3.0_all.deb)** · [Release notes / ملاحظات الإصدار](releases/v0.3.0.md) · [SHA-256 checksums](dist/SHA256SUMS)
+
+If you're upgrading, choose **خروج** in the tray menu first. Your saved preferences carry over.
 
 Open a terminal in the folder containing the downloaded file and run
 
@@ -37,7 +39,7 @@ sudo apt install ./sakinah_0.3.0_all.deb
 sakinah
 ```
 
-You can also [run from source](#run-from-source). The [release notes](docs/RELEASE-0.3.0.md) include the package checksum, test results, and known limitations.
+You can also [run from source](#run-from-source). See the [verification report](docs/RELEASE-0.3.0.md) for test results and known limitations.
 
 ## First launch
 
@@ -119,6 +121,12 @@ sudo apt install dpkg desktop-file-utils
 ```
 
 The [developer guide](README.txt) covers isolated GTK and D-Bus tests. The [geographic data guide](docs/WORLD.md#geographic-data-attribution-and-rebuilding) explains how to rebuild the offline databases.
+
+### Publishing a release
+
+Run `./release.sh` to verify the package and source archive against the existing version tag and `dist/SHA256SUMS` offline. Pushing versioned notes under `releases/` to `main` starts the [release workflow](.github/workflows/release.yml). It publishes the current version with both files and the checksums, leaving existing releases untouched.
+
+If Actions is unavailable, a maintainer can run `./release.sh --publish` with an authenticated GitHub CLI. To [publish v0.3.0 in the browser](https://github.com/ttigero/Sakinah-Prayer-Times-Adhan/releases/new?tag=v0.3.0&title=Sakinah%200.3.0), paste the [release notes](releases/v0.3.0.md) and attach `sakinah_0.3.0_all.deb`, `sakinah-0.3.0-source.tar.gz`, and `SHA256SUMS` from `dist/`.
 
 ## Contributing
 

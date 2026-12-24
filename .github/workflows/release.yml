@@ -1,0 +1,31 @@
+name: Publish Sakinah release
+
+on:
+  push:
+    branches: [main]
+    paths: ['releases/v*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sakinah-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'ttigero/Sakinah-Prayer-Times-Adhan' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the existing tag and publish its files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./release.sh --publish
